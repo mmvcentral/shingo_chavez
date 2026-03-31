@@ -1,0 +1,193 @@
+;--------------------------------------------------------------------------
+;Zoom Critical
+[Statedef 2510]
+type    = A
+movetype= I
+physics = N
+anim = 9999
+ctrl = 0
+sprpriority = 1
+
+[State Zoom control]
+type = varadd
+trigger1 = time <= 5
+fvar(0) = 0.05
+
+[State Zoom control]
+type = varadd
+trigger1 = time >= 27
+fvar(0) = -0.05
+
+[State 0]
+type = posset
+trigger1 = time = 0
+y = 0
+
+[State Shake]
+type = EnvShake
+trigger1 = time = 0
+time = 20
+freq = 235
+ampl = -5
+
+[State Zoom state]
+Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           =zoom
+Type=null
+trigger1 = 1
+pos = pos x/2,0
+scale = 1+fvar(0)
+ignorehitpause = 1
+
+[State 0]
+type = destroyself
+trigger1 = time = 32
+;--------------------------------------------------------------------------
+;Custom (zoom)
+[Statedef 2511]
+type    = A
+movetype= I
+physics = N
+anim = 9999
+ctrl = 0
+sprpriority = 1
+
+[State Zoom control]
+type = varadd
+trigger1 = time <= 5
+fvar(0) = 0.05
+
+[State Zoom control]
+type = varadd
+trigger1 = time >= 45
+fvar(0) = -0.05
+
+[State 0]
+type = posset
+trigger1 = time = 0
+y = 0
+
+
+[State Zoom state]
+Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           =zoom
+Type=null
+trigger1 = 1
+pos = pos x/2,0
+scale = 1+fvar(0)
+ignorehitpause = 1
+
+[State 0]
+type = destroyself
+trigger1 = time = 50
+;-------------------------------------------------------------------------------
+; Zoom Victory
+[Statedef 2512]
+type    = A
+movetype= I
+physics = N
+anim = 9999
+ctrl = 0
+sprpriority = 1
+
+[State 3369, Zoom]
+Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           =zoom
+Type=null
+trigger1 = time = [0,10]
+pos = pos x, pos y;+10 +camerazoom
+scale = .75+time*.075
+lag = 0
+ignorehitpause = 1
+persistent = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 3369, Zoom]
+Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           =zoom
+Type=null
+trigger1 = time >= 10
+pos = pos x, pos y;+10 +camerazoom
+scale = 1.5
+lag = 0
+ignorehitpause = 1
+persistent = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 200, End]
+type = Destroyself
+trigger1 = time = 9999
+;-------------------------------------------------------------------------------
+; Zoom Super 3 Transformation
+[Statedef 2513]
+type    = A
+movetype= I
+physics = N
+anim = 9999
+ctrl = 0
+sprpriority = 1
+
+[State 0, VarAdd]
+type = VarAdd
+triggerall = var(52) < 240
+trigger1 = time > 0
+v = 52
+value = 1
+[State 0, VarSet]
+type = VarSet
+trigger1 = time = 0
+v = 52   
+value = 0
+ignorehitpause = 1
+
+[State 183, Zoom1]
+Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           =zoom
+Type=null
+trigger1 = time > 0
+pos = pos x,pos y +camerazoom
+scale = 1+var(52)*.0028
+lag = 0
+ignorehitpause = 1
+persistent = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 200, End]
+type = Destroyself
+trigger1 = time = 300
+;-------------------------------------------------------------------------------
+; Zoom Super 3 Transformation
+[Statedef 2514]
+type    = A
+movetype= I
+physics = N
+anim = 9999
+ctrl = 0
+sprpriority = 1
+
+[State 0, VarAdd]
+type = VarAdd
+triggerall = var(52) < 240
+trigger1 = time > 0
+v = 52
+value = 1
+[State 0, VarSet]
+type = VarSet
+trigger1 = time = 0
+v = 52   
+value = 0
+ignorehitpause = 1
+
+[State 183, Zoom1]
+Type                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           =zoom
+Type=null
+trigger1 = time > 0
+pos = pos x,pos y +camerazoom
+scale = 1+var(52)*.0028
+lag = 0
+ignorehitpause = 1
+persistent = 1
+supermovetime = 99999
+pausemovetime = 99999
+
+[State 200, End]
+type = Destroyself
+trigger1 = time = 365

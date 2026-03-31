@@ -1,0 +1,35 @@
+
+; Definition file for player
+; Contains all the filenames needed for the character
+
+; Player information
+[Info]
+name = "GB Shingo Yabuki"        ;Name of character
+displayname = "Shingo" ;Name of character to display
+versiondate = 5/3/25   ;Version date of character
+mugenversion = 1.0  ;Version of M.U.G.E.N character works on
+author = "Luis Alberto/Chavez 2705"      ;Character author name
+pal.defaults = 1,2,3,4,5  ;Default palettes in order of preference
+
+; Files for the player
+[Files]
+cmd     = template.cmd   ;Command set
+cns     = template.cns   ;Constants
+st      = template.cns   ;States
+st1      = Settings.cns
+stcommon = common1.cns ;Common states
+sprite  = template.sff   ;Sprite
+anim    = template.air   ;Animation
+sound  = template.snd   ;Sound
+;pal1   = player.act   ;Palettes (can have up to 12)
+;pal2   =
+;pal3   =
+;pal4   =
+;pal5   =
+;pal6   =
+;pal7   =
+;pal8   =
+;pal9   =
+;pal10  =
+;pal11  =
+;pal12  =
